@@ -615,7 +615,7 @@ button { font: inherit; color: inherit; }
 
 /* PC에서는 갤러리가 화면 폭을 더 넓게 쓰도록 컨테이너를 키운다 */
 @media (min-width: 1025px) {
-  .artists .container { max-width: min(1440px, 94vw); }
+  .artists .container { max-width: 1440px; }
 }
 
 .artist-grid {
