@@ -1134,6 +1134,19 @@ button { font: inherit; color: inherit; }
   color: rgba(247, 239, 230, 0.5);
 }
 
+/* touch-only hint: a swipe moves to the next / previous artist */
+.lb-hint {
+  display: none;
+  font-family: var(--serif);
+  font-size: 10.5px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: rgba(247, 239, 230, 0.34);
+}
+@media (hover: none) and (pointer: coarse) {
+  .lb-hint { display: inline; }
+}
+
 .lb-close {
   position: absolute;
   top: clamp(14px, 2.6vw, 28px);
@@ -1397,7 +1410,7 @@ body.is-locked .quick-toggle {
   .lb-prev { left: calc(50% - 54px); }
   .lb-next { right: calc(50% - 54px); }
   .lightbox { padding-bottom: 86px; }
-  .lb-figure figcaption { font-size: 13px; }
+  .lb-figure figcaption { font-size: 13px; flex-wrap: wrap; justify-content: center; row-gap: 6px; }
 }
 
 @media (max-width: 400px) {

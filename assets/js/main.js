@@ -96,6 +96,7 @@
   var lbNext = doc.getElementById("lb-next");
   var lightboxOpen = false;
   var current = 0;
+  var swipeGuard = false;   // set after a swipe so its trailing click is ignored
   var lastFocused = null;
 
   var names = cards.map(function (c) {
@@ -145,8 +146,55 @@
   lbPrev.addEventListener("click", function () { show(current - 1); });
   lbNext.addEventListener("click", function () { show(current + 1); });
   lightbox.addEventListener("click", function (e) {
-    if (e.target === lightbox) closeLightbox();
+    if (e.target !== lightbox) return;
+    // a swipe on the backdrop ends with a synthetic click here – do not close on it
+    if (swipeGuard) { swipeGuard = false; return; }
+    closeLightbox();
   });
+
+  /* ---------- lightbox swipe (touch) ---------- */
+  var SWIPE_MIN = 40;   // px of horizontal travel that counts as a swipe
+  var swipeX = 0;
+  var swipeY = 0;
+  var swiping = false;
+  var swipeGuardTimer = 0;
+
+  function guardClick() {
+    swipeGuard = true;
+    clearTimeout(swipeGuardTimer);
+    swipeGuardTimer = setTimeout(function () { swipeGuard = false; }, 450);
+  }
+
+  lightbox.addEventListener("touchstart", function (e) {
+    if (!lightboxOpen || e.touches.length !== 1) { swiping = false; return; }
+    swipeX = e.touches[0].clientX;
+    swipeY = e.touches[0].clientY;
+    swiping = true;
+  }, { passive: true });
+
+  lightbox.addEventListener("touchmove", function (e) {
+    if (!swiping || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - swipeX;
+    var dy = e.touches[0].clientY - swipeY;
+    // clearly horizontal drag: keep it from being read as a tap or a vertical scroll
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10 && e.cancelable) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  lightbox.addEventListener("touchend", function (e) {
+    if (!swiping) return;
+    swiping = false;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - swipeX;
+    var dy = t.clientY - swipeY;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
+    show(dx < 0 ? current + 1 : current - 1);
+    guardClick();
+  }, { passive: true });
+
+  lightbox.addEventListener("touchcancel", function () { swiping = false; }, { passive: true });
 
   doc.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
