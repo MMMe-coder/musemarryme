@@ -138,6 +138,7 @@
 
   cards.forEach(function (card) {
     card.addEventListener("click", function () {
+      if (stageOpen) closeStage();
       openLightbox(parseInt(card.getAttribute("data-index"), 10) || 0);
     });
   });
@@ -198,9 +199,25 @@
 
   doc.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      if (lightboxOpen) closeLightbox();
+      if (stageOpen) closeStage();
+      else if (lightboxOpen) closeLightbox();
       else if (menuOpen) setMenu(false);
       else if (quickOpen) closeQuick();
+    }
+    if (stageOpen) {
+      var onVideo = e.target === smVideo;
+      if (!onVideo && e.key === "ArrowLeft") { stageShow(stageIndex - 1, true); }
+      if (!onVideo && e.key === "ArrowRight") { stageShow(stageIndex + 1, true); }
+      if (e.key === "Tab") {
+        var smFocus = [smClose, smPrev, smNext, smVideo];
+        var smIdx = smFocus.indexOf(doc.activeElement);
+        e.preventDefault();
+        var smNextEl = e.shiftKey ? smIdx - 1 : smIdx + 1;
+        if (smNextEl < 0) smNextEl = smFocus.length - 1;
+        if (smNextEl >= smFocus.length) smNextEl = 0;
+        smFocus[smNextEl].focus();
+      }
+      return;
     }
     if (!lightboxOpen) return;
     if (e.key === "ArrowLeft") { show(current - 1); }
@@ -215,6 +232,176 @@
       focusables[next].focus();
     }
   });
+
+  /* ---------- stage clip: rail + player ---------- */
+  var stageCards = Array.prototype.slice.call(doc.querySelectorAll(".stage-card"));
+  var stageModal = doc.getElementById("stage-modal");
+  var smVideo = doc.getElementById("sm-video");
+  var smNo = doc.getElementById("sm-no");
+  var smTitle = doc.getElementById("sm-title");
+  var smLine = doc.getElementById("sm-line");
+  var smCount = doc.getElementById("sm-count");
+  var smClose = doc.getElementById("sm-close");
+  var smPrev = doc.getElementById("sm-prev");
+  var smNext = doc.getElementById("sm-next");
+  var smPlayer = doc.getElementById("sm-player");
+  var stageOpen = false;
+  var stageIndex = 0;
+  var stageLastFocused = null;
+  var stageSwipeGuard = false;
+  var stageSwipeTimer = 0;
+
+  var stageData = stageCards.map(function (card) {
+    var img = card.querySelector("img");
+    return {
+      src: card.getAttribute("data-video"),
+      poster: img ? img.getAttribute("src") : "",
+      title: card.getAttribute("data-title") || "",
+      line: card.getAttribute("data-line") || ""
+    };
+  });
+
+  function stageLabel(i) { return "STAGE " + pad(i + 1); }
+
+  function stageShow(i, play) {
+    if (!stageData.length) return;
+    stageIndex = (i + stageData.length) % stageData.length;
+    var d = stageData[stageIndex];
+    smVideo.pause();
+    if (d.poster) smVideo.setAttribute("poster", d.poster);
+    smVideo.setAttribute("src", d.src);
+    smVideo.load();
+    smNo.textContent = stageLabel(stageIndex);
+    smTitle.textContent = d.title;
+    smLine.textContent = d.line;
+    smCount.textContent = pad(stageIndex + 1) + " / " + pad(stageData.length);
+    if (play) {
+      var attempt = smVideo.play();
+      if (attempt && attempt.catch) attempt.catch(function () { /* autoplay refused: user presses play */ });
+    }
+  }
+
+  function stopStageVideo() {
+    smVideo.pause();
+    smVideo.removeAttribute("src");
+    smVideo.removeAttribute("poster");
+    try { smVideo.load(); } catch (err) { /* older browsers */ }
+  }
+
+  function openStage(i) {
+    if (lightboxOpen) closeLightbox();
+    stageLastFocused = doc.activeElement;
+    stageOpen = true;
+    stageModal.classList.add("is-open");
+    stageModal.setAttribute("aria-hidden", "false");
+    if (menuOpen) setMenu(false);
+    body.classList.add("is-locked");
+    closeQuick();
+    stageShow(i, true);
+    smClose.focus({ preventScroll: true });
+  }
+
+  function closeStage() {
+    if (!stageOpen) return;
+    stageOpen = false;
+    stopStageVideo();
+    stageModal.classList.remove("is-open");
+    stageModal.setAttribute("aria-hidden", "true");
+    if (!menuOpen && !lightboxOpen) body.classList.remove("is-locked");
+    if (stageLastFocused && stageLastFocused.focus) stageLastFocused.focus({ preventScroll: true });
+  }
+
+  stageCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openStage(parseInt(card.getAttribute("data-index"), 10) || 0);
+    });
+  });
+
+  smClose.addEventListener("click", closeStage);
+  smPrev.addEventListener("click", function () { stageShow(stageIndex - 1, true); });
+  smNext.addEventListener("click", function () { stageShow(stageIndex + 1, true); });
+  stageModal.addEventListener("click", function (e) {
+    if (e.target !== stageModal) return;
+    if (stageSwipeGuard) { stageSwipeGuard = false; return; }
+    closeStage();
+  });
+
+  /* 서로 다른 영상이 동시에 재생되지 않도록: 모달을 닫거나 다른 영상으로 넘기면 이전 영상은 정지 */
+  doc.addEventListener("visibilitychange", function () {
+    if (doc.hidden && stageOpen) smVideo.pause();
+  });
+
+  /* ---------- stage modal swipe (영상 컨트롤 영역은 건드리지 않음) ---------- */
+  var sSwipeX = 0;
+  var sSwipeY = 0;
+  var sSwiping = false;
+
+  function stageGuardClick() {
+    stageSwipeGuard = true;
+    clearTimeout(stageSwipeTimer);
+    stageSwipeTimer = setTimeout(function () { stageSwipeGuard = false; }, 450);
+  }
+
+  stageModal.addEventListener("touchstart", function (e) {
+    if (!stageOpen || e.touches.length !== 1) { sSwiping = false; return; }
+    if (e.target.closest && e.target.closest(".sm-player")) { sSwiping = false; return; }
+    sSwipeX = e.touches[0].clientX;
+    sSwipeY = e.touches[0].clientY;
+    sSwiping = true;
+  }, { passive: true });
+
+  stageModal.addEventListener("touchmove", function (e) {
+    if (!sSwiping || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - sSwipeX;
+    var dy = e.touches[0].clientY - sSwipeY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10 && e.cancelable) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  stageModal.addEventListener("touchend", function (e) {
+    if (!sSwiping) return;
+    sSwiping = false;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - sSwipeX;
+    var dy = t.clientY - sSwipeY;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
+    stageShow(dx < 0 ? stageIndex + 1 : stageIndex - 1, true);
+    stageGuardClick();
+  }, { passive: true });
+
+  stageModal.addEventListener("touchcancel", function () { sSwiping = false; }, { passive: true });
+
+  /* ---------- stage rail arrows ---------- */
+  var stageRail = doc.getElementById("stage-rail");
+  var stagePrev = doc.getElementById("stage-prev");
+  var stageNext = doc.getElementById("stage-next");
+
+  function railStep() {
+    if (!stageCards.length) return 300;
+    var a = stageCards[0].getBoundingClientRect();
+    var b = stageCards[1] ? stageCards[1].getBoundingClientRect() : null;
+    return (b ? b.left - a.left : a.width) || a.width;
+  }
+
+  function updateRailArrows() {
+    var max = stageRail.scrollWidth - stageRail.clientWidth;
+    if (stagePrev) stagePrev.disabled = stageRail.scrollLeft <= 2;
+    if (stageNext) stageNext.disabled = stageRail.scrollLeft >= max - 2;
+  }
+
+  if (stageRail) {
+    if (stagePrev) stagePrev.addEventListener("click", function () {
+      stageRail.scrollBy({ left: -railStep(), behavior: reduced ? "auto" : "smooth" });
+    });
+    if (stageNext) stageNext.addEventListener("click", function () {
+      stageRail.scrollBy({ left: railStep(), behavior: reduced ? "auto" : "smooth" });
+    });
+    stageRail.addEventListener("scroll", updateRailArrows, { passive: true });
+    window.addEventListener("resize", updateRailArrows);
+    updateRailArrows();
+  }
 
   /* ---------- FAQ accordion ---------- */
   var accItems = Array.prototype.slice.call(doc.querySelectorAll(".acc-item"));
