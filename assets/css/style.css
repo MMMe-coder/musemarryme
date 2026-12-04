@@ -633,6 +633,16 @@ button { font: inherit; color: inherit; }
   max-width: 46ch;
 }
 
+.story-note {
+  margin-top: clamp(24px, 2.8vw, 32px);
+  font-size: 12px;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  opacity: 0.85;
+  max-width: 52ch;
+}
+
 /* ==========================================================================
    ARTISTS
    ========================================================================== */
