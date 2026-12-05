@@ -291,24 +291,53 @@ button { font: inherit; color: inherit; }
   z-index: 90;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 108px var(--gutter) 44px;
+  /* 짧은 화면에서는 위로 잘리지 않도록 시작점 정렬, 여유가 있으면 가운데 정렬 */
+  justify-content: flex-start;
+  justify-content: safe center;
+  height: 100%;
+  padding:
+    calc(92px + env(safe-area-inset-top))
+    var(--gutter)
+    calc(34px + env(safe-area-inset-bottom));
   background: var(--ivory);
+  /* 메뉴가 화면보다 길어도 맨 아래(전화번호·SNS)까지 스크롤되도록 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
 }
 .mobile-menu.is-open { opacity: 1; visibility: visible; }
 
-.mobile-menu ul { border-top: 1px solid var(--hair); }
+/* 메뉴가 열려 있을 때 헤더 띠를 덮어, 스크롤된 항목이 로고·닫기 버튼과 겹쳐 보이지 않게 */
+body.menu-open .header {
+  background: var(--ivory);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body.menu-open .header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  background: linear-gradient(rgba(250, 245, 238, 0.95), rgba(250, 245, 238, 0));
+  pointer-events: none;
+}
+
+.mobile-menu nav { flex: 0 0 auto; }
+.mobile-menu ul { flex: 0 0 auto; border-top: 1px solid var(--hair); }
 .mobile-menu li { border-bottom: 1px solid var(--hair); }
 .mobile-menu li a {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  padding: 18px 0;
+  padding: 16px 0;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 300;
   letter-spacing: -0.02em;
   color: var(--espresso);
@@ -322,10 +351,11 @@ button { font: inherit; color: inherit; }
 }
 
 .mobile-menu-foot {
-  margin-top: 36px;
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
+  flex: 0 0 auto;
 }
 .mm-tel {
   font-family: var(--display);

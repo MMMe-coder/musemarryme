@@ -31,9 +31,11 @@
     hamburger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
     mobileMenu.classList.toggle("is-open", open);
     mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    body.classList.toggle("menu-open", open);
     if (open) {
       closeQuick();
       body.classList.add("is-locked");
+      mobileMenu.scrollTop = 0;
       var first = mobileMenu.querySelector("a");
       if (first) first.focus({ preventScroll: true });
     } else if (!lightboxOpen) {
