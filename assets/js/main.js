@@ -458,3 +458,117 @@
     setQuick(false);
   });
 })();
+
+/* ==========================================================================
+   OPENING BENEFIT MODAL — 브랜드 론칭 기념 팝업 (하루 1회)
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var doc = document;
+  var body = doc.body;
+  var modal = doc.getElementById("launch-modal");
+  if (!modal) return;
+
+  var panel = modal.querySelector(".launch-panel");
+  var closeBtn = doc.getElementById("launch-close");
+  var todayBtn = doc.getElementById("launch-today");
+  var cta = doc.getElementById("launch-cta");
+  var STORE_KEY = "mmOpeningBenefitDate";
+  var DELAY = 700;
+  var isOpen = false;
+  var lastFocused = null;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function todayKey() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+  }
+
+  function seenToday() {
+    try { return window.localStorage.getItem(STORE_KEY) === todayKey(); }
+    catch (err) { return false; }
+  }
+
+  function markToday() {
+    try { window.localStorage.setItem(STORE_KEY, todayKey()); }
+    catch (err) { /* 저장할 수 없는 브라우저는 매번 노출 */ }
+  }
+
+  function setOpen(next) {
+    if (next === isOpen) return;
+    isOpen = next;
+    if (isOpen) {
+      lastFocused = doc.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      body.classList.add("launch-open");
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    } else {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      body.classList.remove("launch-open");
+      if (lastFocused && lastFocused.focus) lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  function close() { setOpen(false); }
+
+  /* 배경 클릭 닫기 */
+  modal.addEventListener("click", function (e) {
+    if (panel && panel.contains(e.target)) return;
+    close();
+  });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+
+  if (todayBtn) {
+    todayBtn.addEventListener("click", function () {
+      markToday();
+      close();
+    });
+  }
+
+  /* CTA — 팝업을 닫고 상담 섹션으로 이동 */
+  if (cta) {
+    cta.addEventListener("click", function (e) {
+      var target = doc.getElementById("contact");
+      if (!target) return;
+      e.preventDefault();
+      close();
+      window.setTimeout(function () {
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#contact");
+        }
+      }, 80);
+    });
+  }
+
+  doc.addEventListener("keydown", function (e) {
+    if (!isOpen) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key !== "Tab" || !panel) return;
+    var nodes = panel.querySelectorAll('a[href], button:not([disabled])');
+    if (!nodes.length) return;
+    var list = Array.prototype.slice.call(nodes);
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && (doc.activeElement === first || !panel.contains(doc.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && doc.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  if (!seenToday()) {
+    window.setTimeout(function () { setOpen(true); }, DELAY);
+  }
+})();

@@ -38,22 +38,10 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261206c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206d">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-
-<!-- ============ ANNOUNCEMENT BAR ============ -->
-<div class="announce" role="region" aria-label="브랜드 론칭 기념 혜택 안내">
-  <div class="announce-inner">
-    <p class="announce-text">
-      <span class="announce-kicker">OPENING BENEFIT</span>
-      <span class="announce-sep" aria-hidden="true"></span>
-      <span class="announce-body">브랜드 론칭 기념 선착순 10팀 · 축가 전 구성 <em>20% 혜택</em></span>
-    </p>
-    <a class="announce-link" href="#contact">상담 문의<span class="announce-arrow" aria-hidden="true">&rarr;</span></a>
-  </div>
-</div>
 
 <!-- ============ HEADER ============ -->
 <header class="header" id="header">
@@ -880,6 +868,40 @@
   </button>
 </div>
 
-<script src="assets/js/main.js?v=20261206"></script>
+<!-- ============ OPENING BENEFIT MODAL ============ -->
+<div class="launch-modal" id="launch-modal" role="dialog" aria-modal="true" aria-labelledby="launch-title" aria-describedby="launch-desc" aria-hidden="true">
+  <div class="launch-panel" role="document">
+    <button class="launch-close" id="launch-close" type="button" aria-label="팝업 닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <p class="launch-kicker"><i aria-hidden="true"></i>OPENING BENEFIT<i aria-hidden="true"></i></p>
+
+    <h2 class="launch-title" id="launch-title">
+      브랜드 론칭 기념 <em>선착순 10팀</em><br>
+      축가 전 구성 <em>20%</em> 혜택
+    </h2>
+
+    <p class="launch-desc" id="launch-desc">
+      두 분의 예식을 한 편의 무대로.<br>
+      론칭을 기념해 열 팀께만 20% 혜택을 드립니다.
+    </p>
+
+    <p class="launch-terms">
+      타 할인과 중복 적용 불가<span aria-hidden="true">·</span>영상 촬영 단독 상품 제외<span aria-hidden="true">·</span>1:1 상담 시 적용
+    </p>
+
+    <div class="launch-actions">
+      <a class="launch-cta" href="#contact" id="launch-cta">상담 문의하기<i aria-hidden="true">&rarr;</i></a>
+      <a class="launch-kakao" href="https://pf.kakao.com/_xhKgeX/chat" target="_blank" rel="noopener">카카오톡 1:1 채팅</a>
+    </div>
+
+    <div class="launch-foot">
+      <button class="launch-today" id="launch-today" type="button">오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js?v=20261206d"></script>
 </body>
 </html>
