@@ -1356,20 +1356,14 @@ body.menu-open .header::after {
 }
 
 .benefit-terms {
-  display: flex;
-  flex-wrap: wrap;
   border-left: 1px solid var(--hair);
   padding-left: clamp(20px, 3vw, 44px);
   font-size: 11.5px;
-  line-height: 1.95;
+  line-height: 1.9;
   letter-spacing: 0.01em;
   color: var(--ink-soft);
 }
-.benefit-terms li + li::before {
-  content: "·";
-  margin: 0 9px;
-  color: var(--rose-light);
-}
+.benefit-terms li { display: block; }
 
 /* ==========================================================================
    FOOTER
