@@ -2198,6 +2198,12 @@ body.launch-open .quick-toggle {
   .launch-desc { font-size: 11.4px; }
 }
 
+/* 344px 안팎(폴드 커버 등)에서 본문 세 줄이 각각 한 줄로 떨어지도록 */
+@media (max-width: 350px) {
+  .launch-panel { padding-left: 18px; padding-right: 18px; }
+  .launch-desc { font-size: 11px; }
+}
+
 /* ---------- motion preference ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
