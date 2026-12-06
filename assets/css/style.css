@@ -25,6 +25,7 @@
   --container: 1120px;
   --gutter: clamp(20px, 4.6vw, 48px);
   --section-y: clamp(76px, 9vw, 128px);
+  --ann-h: 40px; /* 상단 공지 바 높이 — 헤더·히어로·스크롤 오프셋이 함께 움직인다 */
   --ease: cubic-bezier(0.25, 0.6, 0.25, 1);
 }
 
@@ -35,7 +36,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: calc(84px + var(--ann-h));
   -webkit-text-size-adjust: 100%;
 }
 
@@ -78,7 +79,7 @@ button { font: inherit; color: inherit; }
   font-size: 13px;
   text-decoration: none;
 }
-.skip-link:focus { left: 12px; top: 12px; }
+.skip-link:focus { left: 12px; top: calc(12px + var(--ann-h)); }
 
 /* ---------- layout ---------- */
 .container {
@@ -193,11 +194,94 @@ button { font: inherit; color: inherit; }
 .link-arrow:hover::after { width: 22px; }
 
 /* ==========================================================================
+   ANNOUNCEMENT BAR
+   ========================================================================== */
+.announce {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 96;
+  height: var(--ann-h);
+  display: flex;
+  align-items: center;
+  background: var(--ivory-3);
+  border-bottom: 1px solid var(--hair);
+}
+
+.announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.announce-text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.announce-kicker {
+  flex: none;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--rose-deep);
+  white-space: nowrap;
+}
+
+.announce-sep {
+  flex: none;
+  width: 1px;
+  height: 11px;
+  background: var(--rose-light);
+}
+
+.announce-body { white-space: nowrap; }
+.announce-body em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--espresso);
+}
+
+.announce-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rose-light);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--espresso);
+  text-decoration: none;
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.announce-arrow {
+  font-size: 10px;
+  color: var(--rose);
+  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+}
+.announce-link:hover { color: var(--rose-deep); border-color: var(--rose-deep); }
+.announce-link:hover .announce-arrow { transform: translateX(2px); color: var(--rose-deep); }
+
+/* ==========================================================================
    HEADER
    ========================================================================== */
 .header {
   position: fixed;
-  inset: 0 0 auto 0;
+  inset: var(--ann-h) 0 auto 0;
   z-index: 95;
   transition: background 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
@@ -296,7 +380,7 @@ button { font: inherit; color: inherit; }
   justify-content: safe center;
   height: 100%;
   padding:
-    calc(92px + env(safe-area-inset-top))
+    calc(92px + var(--ann-h) + env(safe-area-inset-top))
     var(--gutter)
     calc(34px + env(safe-area-inset-bottom));
   background: var(--ivory);
@@ -382,7 +466,7 @@ body.menu-open .header::after {
   align-items: center;
   justify-content: center;
   min-height: 90svh;
-  padding: clamp(104px, 12.4vh, 140px) var(--gutter) clamp(58px, 7vh, 92px);
+  padding: calc(clamp(104px, 12.4vh, 140px) + var(--ann-h)) var(--gutter) clamp(58px, 7vh, 92px);
   text-align: center;
   overflow: hidden;
   background:
@@ -1228,6 +1312,65 @@ body.menu-open .header::after {
 }
 .contact-cta:hover { background: var(--rose-deep); }
 
+/* 상담 섹션 하단 — 오픈 기념 혜택 (헤어라인 프레임) */
+.contact-benefit {
+  margin-top: clamp(44px, 5.4vw, 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  border: 1px solid var(--hair);
+  padding: clamp(26px, 3.2vw, 40px) clamp(22px, 3.4vw, 44px);
+  background: rgba(255, 252, 247, 0.55);
+}
+
+.benefit-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--rose-deep);
+}
+.benefit-kicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--rose-light);
+}
+
+.benefit-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(17px, 1.9vw, 22px);
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+  color: var(--espresso);
+}
+.benefit-title em {
+  font-style: normal;
+  color: var(--rose-deep);
+}
+
+.benefit-terms {
+  display: flex;
+  flex-wrap: wrap;
+  border-left: 1px solid var(--hair);
+  padding-left: clamp(20px, 3vw, 44px);
+  font-size: 11.5px;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+.benefit-terms li + li::before {
+  content: "·";
+  margin: 0 9px;
+  color: var(--rose-light);
+}
+
 /* ==========================================================================
    FOOTER
    ========================================================================== */
@@ -1802,13 +1945,32 @@ body.is-locked .quick-toggle {
 }
 
 @media (max-width: 720px) {
-  html { scroll-padding-top: 72px; }
+  :root { --ann-h: 54px; }
+
+  html { scroll-padding-top: calc(72px + var(--ann-h)); }
+
+  /* 상단 공지 바 — 좁은 화면에서는 두 줄, 영어 킥커는 생략 */
+  .announce-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+  }
+  .announce-text {
+    gap: 0;
+    font-size: clamp(9px, 2.55vw, 10px);
+    letter-spacing: 0;
+  }
+  .announce-kicker,
+  .announce-sep { display: none; }
+  .announce-body { white-space: normal; }
+  .announce-link { padding-bottom: 1px; font-size: 9.5px; letter-spacing: 0.18em; }
 
   .header-inner { padding: 16px var(--gutter); }
   .brand img { height: 38px; }
   .header.is-scrolled .brand img { height: 32px; }
 
-  .hero { padding-top: 94px; padding-bottom: 54px; min-height: 88svh; }
+  .hero { padding-top: calc(94px + var(--ann-h)); padding-bottom: 54px; min-height: 88svh; }
   .hero-frame { inset: 10px; }
   .hero-logo { height: 78px; }
   .hero-title { font-size: clamp(25px, 7.2vw, 32px); line-height: 1.6; }
@@ -1864,6 +2026,22 @@ body.is-locked .quick-toggle {
     width: 100%;
     margin-top: 26px;
     padding: 17px 22px 16px;
+  }
+
+  .contact-benefit {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 38px;
+    padding: 24px 20px 26px;
+  }
+  .benefit-kicker { margin-bottom: 11px; }
+  .benefit-terms {
+    border-left: 0;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 16px;
+    font-size: 11px;
+    line-height: 1.85;
   }
 
   .lb-figure img { max-height: 62vh; padding: 4px; }
