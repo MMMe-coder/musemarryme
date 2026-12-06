@@ -2071,6 +2071,8 @@ body.is-locked .quick-toggle {
   font-style: normal;
   color: var(--rose-deep);
 }
+.launch-title,
+.launch-desc { word-break: keep-all; }
 
 .launch-desc {
   margin-top: 15px;
@@ -2078,6 +2080,11 @@ body.is-locked .quick-toggle {
   line-height: 1.95;
   letter-spacing: -0.005em;
   color: var(--ink-soft);
+}
+.launch-desc em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--rose-deep);
 }
 
 .launch-terms {
