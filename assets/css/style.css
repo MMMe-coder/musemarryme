@@ -2086,14 +2086,11 @@ body.is-locked .quick-toggle {
   padding-top: clamp(15px, 2vw, 19px);
   border-top: 1px solid var(--hair-soft);
   font-size: 10.5px;
-  line-height: 1.9;
+  line-height: 2;
   letter-spacing: 0.01em;
   color: var(--ink-soft);
 }
-.launch-terms span {
-  margin: 0 5px;
-  color: var(--rose-light);
-}
+.launch-terms li { display: block; }
 
 .launch-actions {
   display: flex;
@@ -2182,7 +2179,7 @@ body.launch-open .quick-toggle {
   .launch-kicker i { width: 16px; }
   .launch-title { margin-top: 15px; font-size: 20px; line-height: 1.58; }
   .launch-desc { margin-top: 12px; font-size: 11.8px; line-height: 1.9; }
-  .launch-terms { margin-top: 17px; padding-top: 14px; font-size: 10px; line-height: 1.85; }
+  .launch-terms { margin-top: 17px; padding-top: 14px; font-size: 10px; line-height: 1.95; }
   .launch-actions { margin-top: 19px; gap: 11px; }
   .launch-cta { width: 100%; padding: 15px 20px 14px; font-size: 11px; }
   .launch-foot { margin-top: 17px; padding-top: 12px; }
