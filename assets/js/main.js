@@ -235,6 +235,51 @@
     }
   });
 
+  /* ---------- review shot (카톡 후기 캡처) lightbox ---------- */
+  var shotModal = doc.getElementById("shot-modal");
+  var shotTriggers = Array.prototype.slice.call(doc.querySelectorAll("[data-shot-src]"));
+  if (shotModal && shotTriggers.length) {
+    var shotImg = doc.getElementById("shot-img");
+    var shotClose = doc.getElementById("shot-close");
+    var shotOpen = false;
+    var shotReturn = null;
+
+    function openShot(btn) {
+      shotReturn = btn;
+      shotImg.setAttribute("src", btn.getAttribute("data-shot-src"));
+      shotImg.setAttribute("alt", btn.getAttribute("data-shot-alt") || "");
+      shotOpen = true;
+      shotModal.classList.add("is-open");
+      shotModal.setAttribute("aria-hidden", "false");
+      body.classList.add("is-locked");
+      closeQuick();
+      shotClose.focus({ preventScroll: true });
+    }
+
+    function closeShot() {
+      if (!shotOpen) return;
+      shotOpen = false;
+      shotModal.classList.remove("is-open");
+      shotModal.setAttribute("aria-hidden", "true");
+      if (!menuOpen && !lightboxOpen) body.classList.remove("is-locked");
+      if (shotReturn && shotReturn.focus) shotReturn.focus({ preventScroll: true });
+      shotReturn = null;
+    }
+
+    shotTriggers.forEach(function (btn) {
+      btn.addEventListener("click", function () { openShot(btn); });
+    });
+    shotClose.addEventListener("click", closeShot);
+    shotModal.addEventListener("click", function (e) {
+      if (e.target === shotModal) closeShot();
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (!shotOpen) return;
+      if (e.key === "Escape") { e.preventDefault(); closeShot(); }
+      else if (e.key === "Tab") { e.preventDefault(); shotClose.focus({ preventScroll: true }); }
+    });
+  }
+
   /* ---------- stage clip: rail + player ---------- */
   var stageCards = Array.prototype.slice.call(doc.querySelectorAll(".stage-card"));
   var stageModal = doc.getElementById("stage-modal");
