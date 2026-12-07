@@ -1054,6 +1054,13 @@ body.menu-open .header::after {
   color: var(--ink-soft);
 }
 .review-lead-body p + p { margin-top: 15px; }
+.review-lead-body .review-foot {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
 
 .review-cta {
   display: flex;
