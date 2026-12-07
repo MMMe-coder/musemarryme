@@ -949,7 +949,7 @@ body.menu-open .header::after {
    ========================================================================== */
 .review-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--hair);
 }
 
@@ -1006,6 +1006,54 @@ body.menu-open .header::after {
   letter-spacing: 0.16em;
   color: var(--rose-deep);
 }
+
+/* 실제 후기 — 전체 폭 피처드 카드 */
+.review-card--lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(30px, 5vw, 76px);
+  align-items: start;
+  min-height: 0;
+  border-right: 0;
+  padding: clamp(36px, 4.4vw, 56px) 0 clamp(34px, 3.8vw, 48px);
+}
+.review-card--lead:hover { background: transparent; }
+.review-card--lead .review-mark {
+  font-size: 66px;
+  margin-bottom: 24px;
+}
+.review-lead-head .review-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(21px, 2.1vw, 26px);
+  line-height: 1.62;
+  letter-spacing: -0.02em;
+  color: var(--espresso);
+  margin-bottom: 22px;
+}
+.review-meta {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--rose-deep);
+}
+.review-lead-head .review-foot {
+  margin-top: 24px;
+  padding-top: 15px;
+  border-top: 1px solid var(--hair);
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.review-lead-body {
+  padding-top: 6px;
+}
+.review-lead-body p {
+  font-size: 13.5px;
+  line-height: 2.1;
+  color: var(--ink-soft);
+}
+.review-lead-body p + p { margin-top: 15px; }
 
 .review-cta {
   display: flex;
@@ -1849,6 +1897,18 @@ body.is-locked .quick-toggle {
   .review-card:hover { background: transparent; }
   .review-mark { font-size: 44px; margin-bottom: 18px; }
   .review-foot { padding-top: 18px; }
+
+  .review-card--lead {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 32px 0 30px;
+  }
+  .review-card--lead .review-mark { font-size: 48px; margin-bottom: 18px; }
+  .review-lead-head .review-title { font-size: 21px; margin-bottom: 18px; }
+  .review-lead-head .review-foot { padding-top: 12px; margin-top: 20px; }
+  .review-lead-body { padding-top: 0; }
+  .review-lead-body p { font-size: 13px; line-height: 2; }
+  .review-lead-body p + p { margin-top: 12px; }
 
   .contact-inner { grid-template-columns: 1fr; gap: 40px; }
   .contact-desc { max-width: none; }
