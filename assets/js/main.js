@@ -241,6 +241,7 @@
   if (shotModal && shotTriggers.length) {
     var shotImg = doc.getElementById("shot-img");
     var shotCap = doc.getElementById("shot-cap");
+    var shotCapDefault = shotCap ? shotCap.textContent : "";
     var shotClose = doc.getElementById("shot-close");
     var shotOpen = false;
     var shotReturn = null;
@@ -250,8 +251,7 @@
       shotImg.setAttribute("src", btn.getAttribute("data-shot-src"));
       shotImg.setAttribute("alt", btn.getAttribute("data-shot-alt") || "");
       if (shotCap) {
-        var cap = btn.getAttribute("data-shot-cap");
-        if (cap) shotCap.textContent = cap;
+        shotCap.textContent = btn.getAttribute("data-shot-cap") || shotCapDefault;
       }
       shotOpen = true;
       shotModal.classList.add("is-open");
