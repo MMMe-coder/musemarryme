@@ -235,11 +235,12 @@
     }
   });
 
-  /* ---------- review shot (카톡 후기 캡처) lightbox ---------- */
+  /* ---------- review shot (후기 캡처) lightbox ---------- */
   var shotModal = doc.getElementById("shot-modal");
   var shotTriggers = Array.prototype.slice.call(doc.querySelectorAll("[data-shot-src]"));
   if (shotModal && shotTriggers.length) {
     var shotImg = doc.getElementById("shot-img");
+    var shotCap = doc.getElementById("shot-cap");
     var shotClose = doc.getElementById("shot-close");
     var shotOpen = false;
     var shotReturn = null;
@@ -248,6 +249,10 @@
       shotReturn = btn;
       shotImg.setAttribute("src", btn.getAttribute("data-shot-src"));
       shotImg.setAttribute("alt", btn.getAttribute("data-shot-alt") || "");
+      if (shotCap) {
+        var cap = btn.getAttribute("data-shot-cap");
+        if (cap) shotCap.textContent = cap;
+      }
       shotOpen = true;
       shotModal.classList.add("is-open");
       shotModal.setAttribute("aria-hidden", "false");

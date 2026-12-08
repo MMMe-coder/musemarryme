@@ -1127,6 +1127,37 @@ body.menu-open .header::after {
   color: var(--ink-soft);
 }
 
+/* 실제 후기 캡처가 붙는 2열 카드 (REVIEW 03) */
+.review-card--shot .review-meta {
+  margin: -2px 0 16px;
+}
+.review-card--shot .review-text {
+  font-size: 12.5px;
+  line-height: 1.95;
+}
+.review-shot--inline {
+  margin-top: 24px;
+}
+.review-shot--inline .review-shot-mat {
+  padding: 6px;
+}
+.review-shot--inline .review-shot-zoom {
+  inset: 6px;
+}
+.review-card--shot .review-foot {
+  margin-top: auto;
+  padding-top: 20px;
+}
+@media (max-width: 720px) {
+  .review-card--shot .review-text {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .review-shot--inline {
+    margin-top: 20px;
+  }
+}
+
 .review-cta {
   display: flex;
   flex-wrap: wrap;
