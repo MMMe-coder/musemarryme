@@ -947,127 +947,104 @@ body.menu-open .header::after {
 /* ==========================================================================
    REVIEWS
    ========================================================================== */
-.review-grid {
+.review-list { border-top: 1px solid var(--hair); }
+
+.review-item {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--hair);
-}
-
-.review-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 268px;
-  padding: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px) clamp(22px, 2.4vw, 28px);
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(26px, 4.2vw, 72px);
+  align-items: start;
+  padding: clamp(34px, 4vw, 50px) 0;
   border-bottom: 1px solid var(--hair);
-  border-right: 1px solid var(--hair);
-  transition: background 0.5s var(--ease);
 }
-.review-card:last-child { border-right: 0; }
-.review-card:hover { background: rgba(255, 252, 247, 0.75); }
 
-.review-mark {
-  display: block;
-  font-family: var(--display);
-  font-size: 56px;
-  line-height: 0.72;
-  color: var(--rose-light);
-  margin-bottom: 26px;
-  letter-spacing: 0;
-}
+/* 이미지 없이 인용만 놓는 행 */
+.review-item--quiet { grid-template-columns: minmax(0, 1fr); }
+.review-item--quiet .review-main { max-width: 58ch; }
 
 .review-kind {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.review-no {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--rose-deep);
+  white-space: nowrap;
+}
+.review-kind-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 9.5px;
-  letter-spacing: 0.26em;
-  color: var(--rose);
-  margin-bottom: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.review-kind-text::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--hair);
 }
 
 .review-title {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: 18px;
-  line-height: 1.6;
-  letter-spacing: -0.02em;
-  color: var(--espresso);
-  margin-bottom: 14px;
-}
-
-.review-text {
-  font-size: 12.5px;
-  line-height: 2;
-  color: var(--ink-soft);
-}
-
-.review-foot {
-  margin-top: auto;
-  padding-top: 22px;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: var(--rose-deep);
-}
-
-/* 실제 후기 — 전체 폭 피처드 카드 */
-.review-card--lead {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
-  gap: clamp(26px, 4vw, 64px);
-  align-items: start;
-  min-height: 0;
-  border-right: 0;
-  padding: clamp(36px, 4.4vw, 56px) 0 clamp(34px, 3.8vw, 48px);
-}
-.review-card--lead:hover { background: transparent; }
-.review-card--lead .review-mark {
-  font-size: 66px;
-  margin-bottom: 24px;
-}
-.review-lead-head .review-title {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(21px, 2.1vw, 26px);
+  font-size: clamp(20px, 1.9vw, 24px);
   line-height: 1.62;
   letter-spacing: -0.02em;
   color: var(--espresso);
-  margin-bottom: 22px;
 }
+
 .review-meta {
+  margin-top: 12px;
   font-family: var(--serif);
   font-size: 12.5px;
   letter-spacing: 0.02em;
   color: var(--rose-deep);
 }
-.review-lead-head .review-foot {
-  margin-top: 24px;
-  padding-top: 15px;
-  border-top: 1px solid var(--hair);
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
-}
-.review-lead-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
-  gap: clamp(18px, 2.2vw, 30px);
-  align-items: center;
-  padding-top: 6px;
-}
-.review-lead-text { min-width: 0; }
-.review-lead-body p {
+
+.review-body { margin-top: 22px; }
+.review-body p {
   font-size: 13.5px;
-  line-height: 2.1;
+  line-height: 2.05;
   color: var(--ink-soft);
+  max-width: 54ch;
 }
-.review-lead-body p + p { margin-top: 15px; }
-.review-lead-body .review-foot {
-  margin-top: 26px;
-  padding-top: 16px;
+.review-body p + p { margin-top: 14px; }
+
+.review-foot {
+  display: inline-block;
+  margin-top: 22px;
+  padding-top: 14px;
+  padding-right: 38px;
   border-top: 1px solid var(--hair);
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--rose-deep);
+}
+.review-foot--pending {
+  padding: 0;
+  border-top: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  color: var(--rose);
+  opacity: 0.85;
 }
 
-/* 실제 카톡 캡처 — 후기 본문 옆 인셋 */
+/* 후기 캡처 */
+.review-media {
+  margin: 0;
+  align-self: center;
+  min-width: 0;
+}
 .review-shot {
   display: block;
   width: 100%;
@@ -1082,26 +1059,23 @@ body.menu-open .header::after {
 .review-shot-mat {
   position: relative;
   display: block;
-  padding: 7px;
+  padding: 8px;
   border: 1px solid var(--hair);
-  border-radius: 10px;
   background: var(--cream);
-  box-shadow: 0 14px 32px -20px rgba(52, 39, 36, 0.45);
+  box-shadow: 0 24px 48px -34px rgba(52, 39, 36, 0.55);
   transition: border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 .review-shot-mat img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 5px;
 }
 .review-shot-zoom {
   position: absolute;
-  inset: 7px;
+  inset: 8px;
   display: grid;
   place-items: center;
-  border-radius: 5px;
-  background: rgba(42, 31, 28, 0.32);
+  background: rgba(42, 31, 28, 0.3);
   color: #FFF9F2;
   font-family: var(--display);
   font-size: 11px;
@@ -1113,49 +1087,18 @@ body.menu-open .header::after {
 @media (hover: hover) and (pointer: fine) {
   .review-shot:hover .review-shot-mat {
     border-color: var(--rose-light);
-    box-shadow: 0 20px 40px -20px rgba(52, 39, 36, 0.55);
+    box-shadow: 0 28px 52px -32px rgba(52, 39, 36, 0.6);
   }
   .review-shot:hover .review-shot-zoom,
   .review-shot:focus-visible .review-shot-zoom { opacity: 1; }
 }
 .review-shot-cap {
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 10px;
   line-height: 1.7;
   letter-spacing: 0.1em;
   color: var(--ink-soft);
-}
-
-/* 실제 후기 캡처가 붙는 2열 카드 (REVIEW 03) */
-.review-card--shot .review-meta {
-  margin: -2px 0 16px;
-}
-.review-card--shot .review-text {
-  font-size: 12.5px;
-  line-height: 1.95;
-}
-.review-shot--inline {
-  margin-top: 24px;
-}
-.review-shot--inline .review-shot-mat {
-  padding: 6px;
-}
-.review-shot--inline .review-shot-zoom {
-  inset: 6px;
-}
-.review-card--shot .review-foot {
-  margin-top: auto;
-  padding-top: 20px;
-}
-@media (max-width: 720px) {
-  .review-card--shot .review-text {
-    font-size: 12px;
-    line-height: 1.9;
-  }
-  .review-shot--inline {
-    margin-top: 20px;
-  }
 }
 
 .review-cta {
@@ -1996,32 +1939,13 @@ body.is-locked .quick-toggle {
   .story-item h3 { grid-area: title; }
   .story-item p { grid-area: text; margin-top: 6px; max-width: none; }
 
-  .review-grid { grid-template-columns: 1fr; }
-  .review-card {
-    min-height: 0;
-    border-right: 0;
-    padding: 30px 0 26px;
+  .review-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 34px 0 32px;
   }
-  .review-card:hover { background: transparent; }
-  .review-mark { font-size: 44px; margin-bottom: 18px; }
-  .review-foot { padding-top: 18px; }
-
-  .review-card--lead {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    padding: 32px 0 30px;
-  }
-  .review-lead-body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr);
-    gap: 22px;
-    align-items: center;
-  }
-  .review-card--lead .review-mark { font-size: 48px; margin-bottom: 18px; }
-  .review-lead-head .review-title { font-size: 21px; margin-bottom: 18px; }
-  .review-lead-head .review-foot { padding-top: 12px; margin-top: 20px; }
-  .review-lead-body { padding-top: 0; }
-  .review-lead-body p { font-size: 13px; line-height: 2; }
-  .review-lead-body p + p { margin-top: 12px; }
+  .review-media { align-self: start; max-width: 340px; }
+  .review-body p { max-width: none; }
 
   .contact-inner { grid-template-columns: 1fr; gap: 40px; }
   .contact-desc { max-width: none; }
@@ -2071,8 +1995,13 @@ body.is-locked .quick-toggle {
   .acc-inner { padding-right: 20px; }
 
   /* 모바일 — 캡처는 본문 아래로 떨어뜨림 */
-  .review-lead-body { grid-template-columns: 1fr; gap: 24px; align-items: start; }
-  .review-shot { max-width: 320px; }
+  .review-item { gap: 24px; padding: 30px 0 28px; }
+  .review-kind { margin-bottom: 14px; gap: 10px; }
+  .review-title { font-size: 19px; }
+  .review-meta { margin-top: 10px; }
+  .review-body { margin-top: 18px; }
+  .review-body p { font-size: 13px; line-height: 1.95; }
+  .review-media { max-width: 320px; }
   .review-shot-cap { font-size: 9.5px; }
 
   .review-cta { flex-direction: column; align-items: flex-start; gap: 20px; }
