@@ -959,20 +959,7 @@ body.menu-open .header::after {
 }
 
 /* 이미지 없이 인용만 놓는 행 */
-.review-aside {
-  align-self: center;
-  justify-self: end;
-  text-align: right;
-}
-.review-note {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 12.5px;
-  letter-spacing: 0.03em;
-  line-height: 1.8;
-  color: var(--rose);
-  opacity: 0.9;
-}
+.review-item--quiet { grid-template-columns: minmax(0, 1fr); }
 
 .review-kind {
   display: flex;
@@ -1040,6 +1027,19 @@ body.menu-open .header::after {
   letter-spacing: 0.16em;
   color: var(--rose-deep);
 }
+.review-foot--pending {
+  display: block;
+  padding: 0;
+  border-top: 0;
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  color: var(--rose);
+  opacity: 0.85;
+}
+
 /* 후기 캡처 */
 .review-media {
   margin: 0;
@@ -1946,7 +1946,6 @@ body.is-locked .quick-toggle {
     padding: 34px 0 32px;
   }
   .review-media { align-self: start; max-width: 340px; }
-  .review-aside { align-self: start; justify-self: start; text-align: left; }
   .review-body p { max-width: none; }
 
   .contact-inner { grid-template-columns: 1fr; gap: 40px; }
